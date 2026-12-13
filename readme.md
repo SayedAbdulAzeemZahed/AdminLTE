@@ -1,71 +1,87 @@
-<p align="center"><img src="https://laravel.com/assets/img/components/logo-laravel.svg"></p>
+# AdminLTE
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/d/total.svg" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/v/stable.svg" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/license.svg" alt="License"></a>
-</p>
+A Laravel 5.8 starter scaffold intended as a base for an AdminLTE admin panel. **Note:** this is an early-stage scaffold — the AdminLTE package and its admin UI have not actually been added yet. Only the default Laravel authentication scaffolding (login, registration, password reset) is present.
 
-## About Laravel
+## Description
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+This repository started from the stock Laravel 5.8 project skeleton (`laravel new`) with Laravel's built-in auth scaffolding generated on top of it. The intent was to layer an AdminLTE-based admin panel on top of this foundation, but no AdminLTE views, assets or package dependency were ever added — so today this is effectively a vanilla Laravel 5.8 app with authentication wired up.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tech Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 7.1+
+- Laravel 5.8
+- Laravel Mix (asset bundling, via `webpack.mix.js`)
+- MySQL/compatible database (via Eloquent, as configured in `.env`)
+- Blade templates
+- PHPUnit (test scaffolding)
 
-## Learning Laravel
+## Features
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- Default Laravel authentication: register, login, logout, password reset (`app/Http/Controllers/Auth`)
+- Default Laravel routing, middleware and provider setup
+- Laravel Mix configuration ready for frontend asset compilation
+- No AdminLTE UI, admin dashboard, or admin-specific views yet — this is the planned next step for the project, not something already built
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1100 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost you and your team's skills by digging into our comprehensive video library.
+## Architecture Overview
 
-## Laravel Sponsors
+- `app/Http/Controllers/Auth/` — Laravel's default authentication controllers
+- `app/Http/Middleware/` — default HTTP middleware
+- `app/Providers/` — Laravel service providers
+- `routes/web.php` — currently just the default welcome route; admin/dashboard routes are not yet defined
+- `resources/` — default Blade views (including `welcome.blade.php`) and asset sources
+- `database/` — default migrations (users, password resets) and seeders
+- `config/`, `bootstrap/`, `public/` — standard Laravel framework directories
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+## Getting Started
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[British Software Development](https://www.britishsoftware.co)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- [UserInsights](https://userinsights.com)
-- [Fragrantica](https://www.fragrantica.com)
-- [SOFTonSOFA](https://softonsofa.com/)
-- [User10](https://user10.com)
-- [Soumettre.fr](https://soumettre.fr/)
-- [CodeBrisk](https://codebrisk.com)
-- [1Forge](https://1forge.com)
-- [TECPRESSO](https://tecpresso.co.jp/)
-- [Runtime Converter](http://runtimeconverter.com/)
-- [WebL'Agence](https://weblagence.com/)
-- [Invoice Ninja](https://www.invoiceninja.com)
-- [iMi digital](https://www.imi-digital.de/)
-- [Earthlink](https://www.earthlink.ro/)
-- [Steadfast Collective](https://steadfastcollective.com/)
-- [We Are The Robots Inc.](https://watr.mx/)
-- [Understand.io](https://www.understand.io/)
-- [Abdel Elrafa](https://abdelelrafa.com)
+### Prerequisites
 
-## Contributing
+- PHP 7.1.3 or later
+- Composer
+- Node.js and npm (for Laravel Mix / frontend assets)
+- A database server (MySQL or compatible)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Setup
 
-## Security Vulnerabilities
+1. Clone the repository.
+2. Install PHP dependencies:
+   ```
+   composer install
+   ```
+3. Copy the environment file and generate an application key:
+   ```
+   cp .env.example .env
+   php artisan key:generate
+   ```
+4. Configure your database connection in `.env` (see Configuration below).
+5. Run database migrations:
+   ```
+   php artisan migrate
+   ```
+6. Install frontend dependencies and build assets:
+   ```
+   npm install
+   npm run dev
+   ```
+7. Serve the application:
+   ```
+   php artisan serve
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Configuration
 
-## License
+Configuration is driven by a `.env` file (not committed; see `.env.example` for the full list of placeholder values). Key settings to update for your own environment:
 
-The Laravel framework is open-source software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- `APP_KEY` — generate with `php artisan key:generate`
+- `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` — your own database connection details
+- `MAIL_*` — mail driver settings, if you want password-reset emails to work
+
+No real credentials are stored in this repository; `.env.example` only lists placeholder/blank values.
+
+## Project Context
+
+This repository is part of a personal portfolio. It is shared in its current, early state — a Laravel auth scaffold rather than a finished AdminLTE admin panel — to honestly reflect where the project was left off.
+
+## Author
+
+Sayed Abdul Azeem Zahed — eng.sazeem@gmail.com
